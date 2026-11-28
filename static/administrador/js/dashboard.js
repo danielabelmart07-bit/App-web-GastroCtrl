@@ -156,7 +156,8 @@ function switchTab(tabId) {
         analytics: "Estadísticas y Ventas",
         customers: "Clientes Registrados",
         categories: "Categorías del Menú",
-        settings: "Configuración del Sistema"
+        settings: "Configuración del Sistema",
+        messages: "Mensajes de Contacto",
     };
     document.getElementById('pageTitle').innerText = titles[tabId] || "Dashboard";
 
@@ -173,6 +174,16 @@ function switchTab(tabId) {
     // Cierre automático del menú móvil
     document.getElementById('sidebarDrawer').classList.add('-translate-x-full');
     document.getElementById('sidebarBackdrop').classList.add('hidden');
+
+    // Redibujar gráficos de Chart.js al abrir Estadísticas y Ventas
+    if (tabId === 'analytics') {
+        setTimeout(() => {
+            const trendChart = Chart.getChart('monthlySalesChart');
+            const pieChart = Chart.getChart('categoryPieChart');
+            if (trendChart) trendChart.resize();
+            if (pieChart) pieChart.resize();
+        }, 50);
+    }
 }
 
 function toggleMobileSidebar() {

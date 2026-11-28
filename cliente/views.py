@@ -479,7 +479,7 @@ def contacto(request):
                 subject=f'Nuevo mensaje de contacto de {contacto_obj.nombre}',
                 body=template_html,
                 from_email=settings.EMAIL_HOST_USER,
-                to=[settings.EMAIL_HOST_USER],
+                to=['danielabelmart07@gmail.com'],
             )
             email_admin.content_subtype = 'html'
             email_admin.send(fail_silently=True)

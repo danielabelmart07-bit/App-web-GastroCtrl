@@ -89,4 +89,9 @@ urlpatterns = [
         views.logout_view, 
         name='logout',
     ),
+    path(
+        'mensajes/<int:mensaje_id>/responder/', 
+        views.responder_mensaje, 
+        name='responder_mensaje'
+    ),
 ]

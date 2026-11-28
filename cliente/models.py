@@ -232,6 +232,7 @@ class MensajeContacto(models.Model):
     mensaje = models.TextField()
     # Se establece automáticamente al crear el registro
     creado_en = models.DateTimeField(default=timezone.now)
+    respondido = models.BooleanField(default=False)
 
     def __str__(self):
         """Identifica el mensaje por el nombre y correo de quien lo envió"""

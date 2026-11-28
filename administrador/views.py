@@ -1,6 +1,5 @@
 import json
 from functools import wraps
-
 from django.contrib.auth import login, logout, authenticate
 from django.contrib import messages
 from django.http import JsonResponse, HttpResponseForbidden
@@ -17,6 +16,10 @@ from django.db.models import Count, Q
 from django.db.models import Sum
 from django.utils import timezone
 from administrador.utils import generar_datos_dashboard
+from django.contrib import messages
+from cliente.models import MensajeContacto
+from django.conf import settings
+from django.core.mail import send_mail 
 
 
 
@@ -162,6 +165,8 @@ def dashboard(request):
     configuracion, _ = ConfiguracionSistema.objects.get_or_create(pk=1)
     perfil_admin, _ = PerfilAdministrador.objects.get_or_create(usuario=request.user)
 
+    mensajes_contacto = MensajeContacto.objects.all().order_by('-creado_en')
+
     return render(
         request,
         'administrador/index.html',
@@ -188,6 +193,7 @@ def dashboard(request):
             'trend_data_json': json.dumps(datos_dashboard['trend_data']),
             'pie_data_json': json.dumps(datos_dashboard['pie_data']),
             'top_productos': datos_dashboard['top_productos'],
+            'mensajes_contacto': mensajes_contacto,
         }
     )
 
@@ -806,3 +812,39 @@ def confirmar_eliminar_categoria(request, categoria_id):
         "mensaje": "Solo se podrá eliminar si no tiene productos asociados.",
         "bloqueado": categoria.productos.exists(),
     })
+
+@require_POST
+def responder_mensaje(request, mensaje_id):
+    if not (request.user.is_authenticated and request.user.is_staff):
+        return redirect('cliente:home')
+
+    mensaje_obj = get_object_or_404(MensajeContacto, id=mensaje_id)
+    respuesta_texto = request.POST.get('respuesta', '').strip()
+
+    if not respuesta_texto:
+        messages.error(request, 'Escribí una respuesta antes de enviar.')
+        base_url = request.META.get('HTTP_REFERER', '/administrador/').split('?')[0]
+        return redirect(f'{base_url}?tab=messages')
+
+    try:
+        send_mail(
+            subject='Respuesta a tu consulta - GastroCtrl Café & Pastelería',
+            message=(
+                f'Hola {mensaje_obj.nombre},\n\n'
+                f'{respuesta_texto}\n\n'
+                f'---\n'
+                f'Tu consulta original:\n"{mensaje_obj.mensaje}"\n\n'
+                f'Atentamente,\nEl equipo de GastroCtrl Café & Pastelería.'
+            ),
+            from_email=settings.EMAIL_HOST_USER,
+            recipient_list=[mensaje_obj.email],
+            fail_silently=False,
+        )
+        mensaje_obj.respondido = True
+        mensaje_obj.save(update_fields=['respondido'])
+        messages.success(request, f'Respuesta enviada correctamente a {mensaje_obj.nombre}.')
+    except Exception:
+        messages.error(request, 'No se pudo enviar el correo. Verificá tu conexión o la configuración SMTP.')
+
+    base_url = request.META.get('HTTP_REFERER', '/administrador/').split('?')[0]
+    return redirect(f'{base_url}?tab=messages')
