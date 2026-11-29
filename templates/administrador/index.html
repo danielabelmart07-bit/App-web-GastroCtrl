@@ -713,7 +713,7 @@
                                     {% for m in mensajes_contacto %}
                                         <tr class="hover:bg-cream-50/70 transition-colors">
                                             <td class="py-3.5 px-3 whitespace-nowrap text-coffee-600">
-                                                {{ m.creado_en|date:"d/m/Y H:i" }}
+                                                {{ m.fecha_envio|date:"d/m/Y H:i" }}
                                             </td>
                                             <td class="py-3.5 px-3 font-bold text-coffee-900 whitespace-nowrap">
                                                 {{ m.nombre }}

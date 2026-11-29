@@ -22,7 +22,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.paginator import Paginator
 from .models import MensajeContacto
-from .forms import MensajeContactoForm
+from .forms import ContactoForm
 
 def checkout(request):
     carrito = Carrito(request)
@@ -457,12 +457,12 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.paginator import Paginator
 from .models import MensajeContacto
-from .forms import MensajeContactoForm
+from .forms import ContactoForm
 
 
 def contacto(request):
     if request.method == 'POST':
-        form = MensajeContactoForm(request.POST)
+        form = ContactoForm(request.POST)
         if form.is_valid():
             contacto_obj = form.save()
 
@@ -471,7 +471,7 @@ def contacto(request):
                 'nombre': contacto_obj.nombre,
                 'email': contacto_obj.email,
                 'mensaje': contacto_obj.mensaje,
-                'fecha': contacto_obj.creado_en,
+                'fecha': contacto_obj.fecha_envio,
                 'asunto': 'Nueva consulta web - GastroCtrl Café & Pastelería',
             })
 
@@ -500,7 +500,7 @@ def contacto(request):
             messages.success(request, '¡Tu mensaje ha sido enviado con éxito!')
             return redirect('cliente:gracias')
     else:
-        form = MensajeContactoForm()
+        form = ContactoForm()
 
     return render(request, 'cliente/contacto.html', {'form': form})
 
@@ -513,7 +513,7 @@ def listar_mensajes(request):
     if not (request.user.is_authenticated and request.user.is_staff):
         return redirect('cliente:home')
 
-    mensajes_listado = MensajeContacto.objects.all().order_by('-creado_en')
+    mensajes_listado = MensajeContacto.objects.all().order_by('-fecha_envio')
     paginator = Paginator(mensajes_listado, 5)
     page_number = request.GET.get('page')
     mensajes = paginator.get_page(page_number)

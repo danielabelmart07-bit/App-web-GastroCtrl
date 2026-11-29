@@ -165,7 +165,7 @@ def dashboard(request):
     configuracion, _ = ConfiguracionSistema.objects.get_or_create(pk=1)
     perfil_admin, _ = PerfilAdministrador.objects.get_or_create(usuario=request.user)
 
-    mensajes_contacto = MensajeContacto.objects.all().order_by('-creado_en')
+    mensajes_contacto = MensajeContacto.objects.all().order_by('-fecha_envio')
 
     return render(
         request,

@@ -46,6 +46,26 @@
                 {% endif %}
             </div>
 
+            <div class="flex items-center gap-2 pt-3">
+                {{ form.acepta_privacidad }}
+
+                <label class="text-sm text-stone-700 cursor-pointer"
+                    for="{{ form.acepta_privacidad.id_for_label }}">
+                    Acepto la
+                    <a href="{% url 'cliente:politica_privacidad' %}"
+                    class="underline text-warmbrown">
+                        Política de Privacidad
+                    </a>
+                </label>
+            </div>
+
+            {% if form.acepta_privacidad.errors %}
+                <p class="text-xs text-red-600 mt-1">
+                    {{ form.acepta_privacidad.errors.0 }}
+                </p>
+            {% endif %}
+            </div>
+
             <div class="pt-2">
                 <button type="submit" class="w-full bg-warmbrown hover:opacity-90 text-white font-semibold py-2.5 px-4 rounded-lg transition-opacity">
                     Enviar Mensaje

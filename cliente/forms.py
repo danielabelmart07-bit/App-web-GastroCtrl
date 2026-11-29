@@ -4,7 +4,20 @@ from django.contrib.auth.models import User
 from .models import Cliente, Pedido
 from .models import MensajeContacto
 
-class MensajeContactoForm(forms.ModelForm):
+class ContactoForm(forms.ModelForm):
+
+    acepta_privacidad = forms.BooleanField(
+        required=True,
+        label="Acepto la Política de Privacidad",
+        error_messages={
+            "required": "Debés aceptar la Política de Privacidad."
+        },
+        widget=forms.CheckboxInput(attrs={
+            "class": "privacy-checkbox",
+            "style": "appearance: auto; width: 18px; height: 18px; accent-color: #947153;"
+        })
+    )
+
     class Meta:
         model = MensajeContacto
         fields = ['nombre', 'email', 'mensaje']
@@ -86,3 +99,35 @@ class PerfilClienteForm(forms.ModelForm):
         if Cliente.objects.filter(telefono=telefono).exclude(pk=self.instance.pk).exists():
             raise forms.ValidationError("Ya existe un cliente registrado con ese teléfono.")
         return telefono
+
+    class ContactoForm(forms.ModelForm):
+        acepta_privacidad = forms.BooleanField(
+        required=True,
+        label="Acepto la Política de Privacidad",
+        error_messages={
+            "required": "Debés aceptar la Política de Privacidad para enviar el mensaje."
+        },
+        widget=forms.CheckboxInput(attrs={
+            "class": "form-check-input",
+            "style": "appearance: auto; -webkit-appearance: checkbox; width: 16px; height: 16px; accent-color: #947153;"
+        })
+    )
+
+    class Meta:
+        model = MensajeContacto
+        fields = ["nombre", "email", "mensaje"]
+        widgets = {
+            "nombre": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Tu nombre"
+            }),
+            "email": forms.EmailInput(attrs={
+                "class": "form-control",
+                "placeholder": "Tu correo electrónico"
+            }),
+            "mensaje": forms.Textarea(attrs={
+                "class": "form-control",
+                "placeholder": "Escribí tu mensaje",
+                "rows": 4
+            }),
+        }

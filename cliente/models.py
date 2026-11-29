@@ -2,7 +2,7 @@ import uuid
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
-from django.utils import timezone
+
 
 
 " CATEGORIA "
@@ -231,7 +231,10 @@ class MensajeContacto(models.Model):
     email = models.EmailField()
     mensaje = models.TextField()
     # Se establece automáticamente al crear el registro
-    creado_en = models.DateTimeField(default=timezone.now)
+    fecha_envio = models.DateTimeField(
+    auto_now_add=True,
+    verbose_name="Fecha de envío"
+    )
     respondido = models.BooleanField(default=False)
 
     def __str__(self):
