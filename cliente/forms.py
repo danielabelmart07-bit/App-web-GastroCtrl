@@ -23,15 +23,15 @@ class ContactoForm(forms.ModelForm):
         fields = ['nombre', 'email', 'mensaje']
         widgets = {
             'nombre': forms.TextInput(attrs={
-                'class': 'w-full px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-stone-800 text-sm focus:outline-none focus:border-warmbrown focus:ring-1 focus:ring-warmbrown transition-colors',
+                'class': 'form-control w-full px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-stone-800 text-sm focus:outline-none focus:border-warmbrown focus:ring-1 focus:ring-warmbrown transition-colors',
                 'placeholder': 'Tu nombre completo',
             }),
             'email': forms.EmailInput(attrs={
-                'class': 'w-full px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-stone-800 text-sm focus:outline-none focus:border-warmbrown focus:ring-1 focus:ring-warmbrown transition-colors',
+                'class': 'form-control w-full px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-stone-800 text-sm focus:outline-none focus:border-warmbrown focus:ring-1 focus:ring-warmbrown transition-colors',
                 'placeholder': 'tu@email.com',
             }),
             'mensaje': forms.Textarea(attrs={
-                'class': 'w-full px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-stone-800 text-sm focus:outline-none focus:border-warmbrown focus:ring-1 focus:ring-warmbrown transition-colors',
+                'class': 'form-control w-full px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-stone-800 text-sm focus:outline-none focus:border-warmbrown focus:ring-1 focus:ring-warmbrown transition-colors',
                 'placeholder': 'Escribinos tu consulta, pedido especial o comentario...',
                 'rows': 4,
             }),
