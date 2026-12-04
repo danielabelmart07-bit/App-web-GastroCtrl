@@ -130,8 +130,17 @@ def dashboard(request):
         for producto in productos
     ]
 
-    pedidos_data = [
-        {
+    pedidos_data = []
+    for pedido in pedidos:
+        mod_raw = (getattr(pedido, 'modalidad_entrega', None) or getattr(pedido, 'modalidad', 'RETIRO') or 'RETIRO').upper()
+        mod_label = 'Delivery' if mod_raw == 'DELIVERY' else 'Retiro en local'
+        direccion = (
+            getattr(pedido, 'direccion_entrega', None)
+            or getattr(pedido, 'direccion', None)
+            or getattr(pedido, 'direccion_envio', None)
+            or ''
+        ).strip()
+        pedidos_data.append({
             'id': f'#{pedido.codigo_seguimiento}',
             'codigo': pedido.codigo_seguimiento,
             'customer': pedido.nombre_cliente,
@@ -140,14 +149,25 @@ def dashboard(request):
                 for detalle in pedido.detalles.all()
             ) or 'Sin detalle',
             'total': float(pedido.monto_total),
+            'type': mod_label,
+            'modalidad': mod_raw,
+            'address': direccion,
             'status': pedido.estado.lower(),
             'time': pedido.creado_en.strftime('%d/%m/%Y %H:%M'),
-        }
-        for pedido in pedidos
-    ]
+        })
 
-    pedidos_archivados_data = [
-        {
+
+    pedidos_archivados_data = []
+    for pedido in pedidos_archivados:
+        mod_raw = (getattr(pedido, 'modalidad_entrega', None) or getattr(pedido, 'modalidad', 'RETIRO') or 'RETIRO').upper()
+        mod_label = 'Delivery' if mod_raw == 'DELIVERY' else 'Retiro en local'
+        direccion = (
+            getattr(pedido, 'direccion_entrega', None)
+            or getattr(pedido, 'direccion', None)
+            or getattr(pedido, 'direccion_envio', None)
+            or ''
+        ).strip()
+        pedidos_archivados_data.append({
             'id': f'#{pedido.codigo_seguimiento}',
             'codigo': pedido.codigo_seguimiento,
             'customer': pedido.nombre_cliente,
@@ -156,11 +176,12 @@ def dashboard(request):
                 for detalle in pedido.detalles.all()
             ) or 'Sin detalle',
             'total': float(pedido.monto_total),
+            'type': mod_label,
+            'modalidad': mod_raw,
+            'address': direccion,
             'status': pedido.estado.lower(),
             'time': pedido.creado_en.strftime('%d/%m/%Y %H:%M'),
-        }
-        for pedido in pedidos_archivados
-    ]
+        })
 
     configuracion, _ = ConfiguracionSistema.objects.get_or_create(pk=1)
     perfil_admin, _ = PerfilAdministrador.objects.get_or_create(usuario=request.user)

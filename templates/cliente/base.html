@@ -99,21 +99,21 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 md:grid-cols-3 items-center h-20">
                 
-                
-                        <!-- Left: Logo + Business Name -->
-            <div class="flex items-center justify-start z-10">
-                <a href="{% url 'cliente:home' %}" class="flex items-center gap-3 group">
-                    <img src="{% static 'cliente/img/favicon.ico' %}" alt="Logo GastroCtrl" class="w-11 h-11 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
-                    <div class="flex flex-col">
-                        <span class="font-serif-title font-bold text-xl sm:text-2xl tracking-tight text-coffee-900 group-hover:text-coffee-600 transition-colors">
-                            GastroCtrl
-                        </span>
-                        <span class="text-[10px] tracking-widest uppercase text-coffee-600 font-semibold -mt-1">
-                            Café & Pastelería
-                        </span>
-                    </div>
-                </a>
-            </div>
+                <!-- Left: Logo + Business Name -->
+                <div class="flex items-center justify-start z-10">
+                    <a href="{% url 'cliente:home' %}" class="flex items-center gap-3 group">
+                        <img src="{% static 'cliente/img/favicon.ico' %}" alt="Logo GastroCtrl" class="w-11 h-11 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+                        <div class="flex flex-col">
+                            <span class="font-serif-title font-bold text-xl sm:text-2xl tracking-tight text-coffee-900 group-hover:text-coffee-600 transition-colors">
+                                GastroCtrl
+                            </span>
+                            <span class="text-[10px] tracking-widest uppercase text-coffee-600 font-semibold -mt-1">
+                                Café & Pastelería
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
                 <!-- Middle Links -->
                 <nav class="hidden md:flex items-center justify-center space-x-8 text-sm font-medium text-coffee-800">
                     <a href="{% url 'cliente:home' %}" class="hover:text-coffee-500 transition-colors">Inicio</a>
@@ -329,9 +329,9 @@
         </div>
 
         <!-- Bottom Copyright -->
-        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-100/80 gap-4">
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-cream-100/80 gap-3 sm:gap-4">
             <p>© 2026 GastroCtrl. Todos los derechos reservados. Desarrollado bajo Ley N° 25.326.</p>
-            <div class="flex space-x-6">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
                 <a href="{% url 'cliente:politica_privacidad' %}" class="hover:underline">Política de Privacidad</a>
                 <a href="{% url 'cliente:terminos_condiciones' %}" class="hover:underline">Términos y Condiciones</a>
             </div>
@@ -372,21 +372,21 @@
 
     <!-- Panel -->
     <aside
-        class="absolute top-0 right-0 h-full w-full sm:max-w-lg bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col"
+        class="absolute top-0 right-0 h-full max-h-[100dvh] w-full sm:max-w-lg bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col overflow-hidden"
     >
 
-        <!-- Header -->
-        <div class="flex items-center justify-between px-5 sm:px-6 py-5 border-b border-cream-200 bg-cream-50/80">
+        <!-- Header compacto en móvil -->
+        <div class="shrink-0 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-5 border-b border-cream-200 bg-cream-50/80">
 
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-white border border-cream-200 text-coffee-600 flex items-center justify-center shadow-sm">
-                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl sm:rounded-2xl bg-white border border-cream-200 text-coffee-600 flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-bag-shopping text-base sm:text-lg"></i>
                 </div>
-                <div>
-                    <h2 class="font-serif-title text-xl font-bold text-coffee-900">
+                <div class="min-w-0">
+                    <h2 class="font-serif-title text-lg sm:text-xl font-bold text-coffee-900 leading-tight">
                         Tu pedido
                     </h2>
-                    <p class="text-xs text-coffee-700/70 mt-1">
+                    <p class="text-[11px] sm:text-xs text-coffee-700/70 truncate">
                         Revisá tus productos antes de continuar
                     </p>
                 </div>
@@ -395,38 +395,38 @@
             <button
                 type="button"
                 onclick="cerrarCarrito()"
-                class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-coffee-800 transition-colors flex items-center justify-center"
+                class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-cream-100 hover:bg-cream-200 text-coffee-800 transition-colors flex items-center justify-center"
                 aria-label="Cerrar carrito"
             >
-                <i class="fa-solid fa-xmark"></i>
+                <i class="fa-solid fa-xmark text-sm"></i>
             </button>
 
         </div>
 
 
         <!-- Tabs -->
-        <div class="px-5 sm:px-6 pt-5">
+        <div class="shrink-0 px-4 sm:px-6 pt-3 pb-2 sm:pt-4 sm:pb-2 bg-white">
 
-            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-cream-100 border border-cream-200/80">
+            <div class="grid grid-cols-2 gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-cream-100 border border-cream-200/80">
 
                 <button
                     id="cartTab"
                     type="button"
                     onclick="mostrarCarrito()"
-                    class="bg-coffee-600 text-white rounded-xl py-3 text-xs font-bold shadow-sm transition-all"
+                    class="bg-coffee-600 text-white rounded-lg sm:rounded-xl py-2 sm:py-2.5 px-2 text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-1.5"
                 >
-                    <i class="fa-solid fa-bag-shopping mr-1"></i>
-                    Mi Carrito
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Mi Carrito</span>
                 </button>
 
                 <button
                     id="trackingTab"
                     type="button"
                     onclick="mostrarSeguimiento()"
-                    class="text-coffee-700 rounded-xl py-3 text-xs font-bold hover:bg-white transition-all"
+                    class="text-coffee-700 rounded-lg sm:rounded-xl py-2 sm:py-2.5 px-2 text-xs font-bold transition-all flex items-center justify-center gap-1.5"
                 >
-                    <i class="fa-solid fa-location-dot mr-1"></i>
-                    Seguir Pedido
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Seguir Pedido</span>
                 </button>
 
             </div>
@@ -440,31 +440,31 @@
 
         <div
             id="cartView"
-            class="flex-1 min-h-0 overflow-y-auto px-5 sm:px-6 py-5"
+            class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-3 sm:py-4"
         >
 
             <!-- Carrito vacío -->
             <div
                 id="cartEmpty"
-                class="hidden text-center py-12"
+                class="hidden text-center py-6 sm:py-10"
             >
 
-                <div class="w-16 h-16 mx-auto rounded-full bg-cream-100 flex items-center justify-center text-coffee-500 text-2xl">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto rounded-full bg-cream-100 flex items-center justify-center text-coffee-500 text-xl sm:text-2xl">
                     <i class="fa-solid fa-bag-shopping"></i>
                 </div>
 
-                <h3 class="font-serif-title text-xl font-bold text-coffee-900 mt-4">
+                <h3 class="font-serif-title text-lg sm:text-xl font-bold text-coffee-900 mt-3">
                     Tu carrito está vacío
                 </h3>
 
-                <p class="text-sm text-coffee-700/70 mt-2">
+                <p class="text-xs sm:text-sm text-coffee-700/70 mt-1.5 max-w-xs mx-auto">
                     Agregá algunos productos de nuestro menú para comenzar.
                 </p>
 
                 <a
                     href="{% url 'cliente:menu' %}"
                     onclick="cerrarCarrito()"
-                    class="inline-flex mt-5 px-5 py-2.5 rounded-full bg-coffee-600 hover:bg-coffee-700 text-white text-xs font-bold transition-colors"
+                    class="inline-flex mt-4 px-5 py-2.5 rounded-full bg-coffee-600 hover:bg-coffee-700 text-white text-xs font-bold transition-colors"
                 >
                     Ver Menú
                 </a>
@@ -472,24 +472,24 @@
             </div>
 
 
-            <!-- Modalidad de entrega -->
-            <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-cream-50 border border-cream-200 shadow-sm">
-                <p class="text-xs font-bold text-coffee-900 mb-3">
+            <!-- Modalidad de entrega compacta -->
+            <div class="mb-4 p-3 sm:p-4 rounded-2xl bg-cream-50 border border-cream-200 shadow-sm">
+                <p class="text-xs font-bold text-coffee-900 mb-2">
                     ¿Cómo querés recibir tu pedido?
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-2 sm:gap-3">
                     <button
                         id="deliveryPickupBtn"
                         type="button"
                         onclick="seleccionarModalidadEntrega('RETIRO')"
-                        class="delivery-option-btn rounded-2xl border border-coffee-600 bg-white px-3.5 py-4 text-left transition-all min-h-[86px]"
+                        class="delivery-option-btn rounded-xl sm:rounded-2xl border border-coffee-600 bg-white p-2.5 sm:p-3.5 text-left transition-all flex flex-col justify-center"
                     >
-                        <span class="flex items-center gap-2 text-xs font-bold text-coffee-900">
-                            <i class="fa-solid fa-store text-coffee-600"></i>
-                            Retirar en el local
+                        <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-coffee-900 leading-tight">
+                            <i class="fa-solid fa-store text-coffee-600 shrink-0"></i>
+                            <span>Retiro en local</span>
                         </span>
-                        <span class="block text-[10px] text-coffee-600 mt-1">
+                        <span class="block text-[10px] text-coffee-600 mt-1 leading-tight">
                             Sin costo de envío
                         </span>
                     </button>
@@ -498,13 +498,13 @@
                         id="deliveryHomeBtn"
                         type="button"
                         onclick="seleccionarModalidadEntrega('DELIVERY')"
-                        class="delivery-option-btn rounded-2xl border border-cream-200 bg-white px-3.5 py-4 text-left transition-all min-h-[86px]"
+                        class="delivery-option-btn rounded-xl sm:rounded-2xl border border-cream-200 bg-white p-2.5 sm:p-3.5 text-left transition-all flex flex-col justify-center"
                     >
-                        <span class="flex items-center gap-2 text-xs font-bold text-coffee-900">
-                            <i class="fa-solid fa-motorcycle text-coffee-600"></i>
-                            Delivery
+                        <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-coffee-900 leading-tight">
+                            <i class="fa-solid fa-motorcycle text-coffee-600 shrink-0"></i>
+                            <span>Delivery</span>
                         </span>
-                        <span class="block text-[10px] text-coffee-600 mt-1">
+                        <span class="block text-[10px] text-coffee-600 mt-1 leading-tight">
                             Envío a domicilio
                         </span>
                     </button>
@@ -514,7 +514,7 @@
             <!-- Productos -->
             <div
                 id="cartItems"
-                class="space-y-3"
+                class="space-y-2.5 sm:space-y-3"
             ></div>
 
         </div>
@@ -526,27 +526,27 @@
 
         <div
             id="trackingView"
-            class="hidden flex-1 min-h-0 overflow-y-auto px-5 sm:px-6 py-6"
+            class="hidden flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4 sm:py-6"
         >
 
-            <div class="text-center mb-6">
+            <div class="text-center mb-4 sm:mb-6">
 
-                <div class="w-14 h-14 mx-auto rounded-full bg-cream-100 flex items-center justify-center text-coffee-600 text-xl">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-cream-100 flex items-center justify-center text-coffee-600 text-lg sm:text-xl">
                     <i class="fa-solid fa-location-dot"></i>
                 </div>
 
-                <h3 class="font-serif-title text-xl font-bold text-coffee-900 mt-4">
+                <h3 class="font-serif-title text-lg sm:text-xl font-bold text-coffee-900 mt-3">
                     Seguí tu pedido
                 </h3>
 
-                <p class="text-sm text-coffee-700/70 mt-2">
+                <p class="text-xs sm:text-sm text-coffee-700/70 mt-1.5">
                     Ingresá el código de seguimiento que recibiste al realizar tu pedido.
                 </p>
 
             </div>
 
 
-            <div class="space-y-3">
+            <div class="space-y-2.5 sm:space-y-3">
 
                 <label
                     for="trackingCode"
@@ -559,13 +559,13 @@
                     id="trackingCode"
                     type="text"
                     placeholder="Ej: GH-7EA778"
-                    class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-300 text-coffee-900 text-sm focus:outline-none focus:border-coffee-600 focus:ring-1 focus:ring-coffee-600"
+                    class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl bg-white border border-cream-300 text-coffee-900 text-sm focus:outline-none focus:border-coffee-600 focus:ring-1 focus:ring-coffee-600"
                 >
 
                 <button
                     type="button"
                     onclick="buscarEstadoPedido()"
-                    class="w-full py-3 rounded-2xl bg-coffee-600 hover:bg-coffee-700 text-white text-sm font-bold transition-colors"
+                    class="w-full py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-coffee-600 hover:bg-coffee-700 text-white text-sm font-bold transition-colors"
                 >
                     <i class="fa-solid fa-magnifying-glass mr-2"></i>
                     Consultar pedido
@@ -576,34 +576,34 @@
 
             <div
                 id="trackingResult"
-                class="mt-5"
+                class="mt-4"
             ></div>
 
-            <div class="mt-7 rounded-2xl border border-cream-200 bg-gradient-to-br from-cream-50 to-white p-5 sm:p-6">
+            <div class="mt-5 rounded-2xl border border-cream-200 bg-gradient-to-br from-cream-50 to-white p-4 sm:p-5">
                 <div class="flex items-start gap-3">
-                    <div class="w-10 h-10 shrink-0 rounded-xl bg-white border border-cream-200 text-coffee-600 flex items-center justify-center shadow-sm">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-white border border-cream-200 text-coffee-600 flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-receipt"></i>
                     </div>
                     <div>
-                        <h4 class="font-serif-title text-base font-bold text-coffee-900">¿Dónde encuentro mi código?</h4>
-                        <p class="text-sm leading-relaxed text-coffee-700/80 mt-1">Lo recibiste al confirmar la compra. También podés encontrarlo en el comprobante de tu pedido.</p>
+                        <h4 class="font-serif-title text-sm sm:text-base font-bold text-coffee-900">¿Dónde encuentro mi código?</h4>
+                        <p class="text-xs sm:text-sm leading-relaxed text-coffee-700/80 mt-1">Lo recibiste al confirmar la compra. También podés encontrarlo en el comprobante de tu pedido.</p>
                     </div>
                 </div>
-                <div class="mt-5 space-y-3">
-                    <div class="flex items-center gap-3 text-sm text-coffee-800">
-                        <span class="w-7 h-7 shrink-0 rounded-full bg-white border border-cream-200 flex items-center justify-center text-xs font-bold text-coffee-600">1</span>
-                        Escribí tu código de seguimiento.
+                <div class="mt-4 space-y-2">
+                    <div class="flex items-center gap-2.5 text-xs sm:text-sm text-coffee-800">
+                        <span class="w-6 h-6 shrink-0 rounded-full bg-white border border-cream-200 flex items-center justify-center text-xs font-bold text-coffee-600">1</span>
+                        <span>Escribí tu código de seguimiento.</span>
                     </div>
-                    <div class="flex items-center gap-3 text-sm text-coffee-800">
-                        <span class="w-7 h-7 shrink-0 rounded-full bg-white border border-cream-200 flex items-center justify-center text-xs font-bold text-coffee-600">2</span>
-                        Tocá “Consultar pedido”.
+                    <div class="flex items-center gap-2.5 text-xs sm:text-sm text-coffee-800">
+                        <span class="w-6 h-6 shrink-0 rounded-full bg-white border border-cream-200 flex items-center justify-center text-xs font-bold text-coffee-600">2</span>
+                        <span>Tocá “Consultar pedido”.</span>
                     </div>
-                    <div class="flex items-center gap-3 text-sm text-coffee-800">
-                        <span class="w-7 h-7 shrink-0 rounded-full bg-white border border-cream-200 flex items-center justify-center text-xs font-bold text-coffee-600">3</span>
-                        Revisá el estado y el detalle de tu compra.
+                    <div class="flex items-center gap-2.5 text-xs sm:text-sm text-coffee-800">
+                        <span class="w-6 h-6 shrink-0 rounded-full bg-white border border-cream-200 flex items-center justify-center text-xs font-bold text-coffee-600">3</span>
+                        <span>Revisá el estado y el detalle de tu compra.</span>
                     </div>
                 </div>
-                <p class="mt-5 pt-4 border-t border-cream-200 text-xs leading-relaxed text-coffee-600">
+                <p class="mt-4 pt-3 border-t border-cream-200 text-[11px] sm:text-xs leading-relaxed text-coffee-600">
                     <i class="fa-solid fa-rotate mr-1"></i>
                     Si dejás esta pantalla abierta con el código ingresado, el estado se actualizará automáticamente.
                 </p>
@@ -618,10 +618,10 @@
 
         <div
             id="cartFooter"
-            class="border-t border-cream-200 px-5 sm:px-6 py-5 bg-cream-50/90 shadow-[0_-8px_24px_rgba(70,45,30,0.04)]"
+            class="shrink-0 border-t border-cream-200 px-4 sm:px-6 py-3 sm:py-5 bg-cream-50/95 shadow-[0_-8px_24px_rgba(70,45,30,0.04)]"
         >
 
-            <div class="space-y-3 mb-4 text-xs">
+            <div class="space-y-1.5 sm:space-y-2.5 mb-3 text-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-coffee-600">Subtotal</span>
                     <span id="cartSubtotal" class="font-semibold text-coffee-900">$0</span>
@@ -632,16 +632,16 @@
                     <span id="cartShipping" class="font-semibold text-coffee-900">$0</span>
                 </div>
 
-                <div class="flex items-center justify-between pt-3 mt-1 border-t border-cream-200">
-                    <span class="text-sm font-bold text-coffee-800">Total del pedido</span>
-                    <span id="cartTotal" class="text-2xl font-bold text-coffee-900">$0</span>
+                <div class="flex items-center justify-between pt-2 border-t border-cream-200">
+                    <span class="text-xs sm:text-sm font-bold text-coffee-800">Total del pedido</span>
+                    <span id="cartTotal" class="text-lg sm:text-2xl font-bold text-coffee-900">$0</span>
                 </div>
             </div>
 
             <a
                 id="checkoutBtn"
                 href="{% url 'cliente:checkout' %}"
-                class="block w-full text-center py-3.5 rounded-2xl bg-coffee-600 hover:bg-coffee-700 active:scale-[0.99] text-white text-sm font-bold shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-coffee-400 focus:ring-offset-2"
+                class="block w-full text-center py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-coffee-600 hover:bg-coffee-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-coffee-400 focus:ring-offset-2"
             >
                 Realizar compra
             </a>

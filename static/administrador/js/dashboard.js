@@ -225,14 +225,21 @@ function renderDashboardViews() {
 
     // Tabla de Pedidos Recientes
     const recentTable = document.getElementById('dashRecentOrdersTable');
-    recentTable.innerHTML = orders.slice(0, 5).map(o => `
+    recentTable.innerHTML = orders.slice(0, 5).map(o => {
+        const esDelivery = o.modalidad === 'DELIVERY';
+        const modalidadTexto = o.type || (esDelivery ? 'Delivery' : 'Retiro en local');
+
+        return `
         <tr class="hover:bg-cream-50/80 transition-colors">
             <td class="py-3 px-3 font-bold text-coffee-900">${o.id}</td>
             <td class="py-3 px-3 font-semibold">${o.customer}</td>
             <td class="py-3 px-3 text-coffee-600 truncate max-w-xs">${o.items}</td>
             <td class="py-3 px-3 font-bold">$${o.total.toLocaleString()}</td>
             <td class="py-3 px-3">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cream-100 text-coffee-800 border border-cream-200">${o.type}</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${esDelivery ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-cream-100 text-coffee-800 border border-cream-200'}">
+                    <i class="fa-solid ${esDelivery ? 'fa-motorcycle' : 'fa-store'} text-[9px]"></i>
+                    <span>${modalidadTexto}</span>
+                </span>
             </td>
             <td class="py-3 px-3">
                 ${getStatusBadgeHTML(o.status)}
@@ -244,7 +251,8 @@ function renderDashboardViews() {
                 </button>
             </td>
         </tr>
-    `).join('');
+    `;
+    }).join('');
 }
 
 // Generador de insignias de estado
@@ -296,7 +304,14 @@ function renderOrdersWorkflow() {
         return;
     }
 
-    grid.innerHTML = filtered.map(o => `
+    grid.innerHTML = filtered.map(o => {
+        const esDelivery = o.modalidad === 'DELIVERY';
+        const modalidadTexto = o.type || (esDelivery ? 'Delivery' : 'Retiro en local');
+        const direccionHTML = (esDelivery && o.address)
+            ? `<p class="text-xs text-coffee-700 mt-1 break-words"><i class="fa-solid fa-location-dot text-terracotta mr-1"></i>${escapeHtml(o.address)}</p>`
+            : '';
+
+        return `
         <div class="bg-white p-5 rounded-3xl border border-cream-200/80 shadow-sm hover-lift flex flex-col h-full min-w-0">
             <div class="flex items-center justify-between gap-2 min-h-7 mb-3">
                 <span class="text-xs font-bold text-coffee-500 uppercase tracking-wider break-all">${o.id}</span>
@@ -306,6 +321,10 @@ function renderOrdersWorkflow() {
             <div class="mb-4">
                 <h3 class="font-serif-title font-bold text-base text-coffee-900 break-words">${o.customer}</h3>
                 <p class="text-xs text-coffee-600 mt-1 line-clamp-2 min-h-8">${o.items}</p>
+                <p class="text-xs font-semibold text-coffee-800 mt-2">
+                    <i class="fa-solid ${esDelivery ? 'fa-motorcycle' : 'fa-store'} text-coffee-600 mr-1"></i>Modalidad: ${modalidadTexto}
+                </p>
+                ${direccionHTML}
             </div>
 
             <div class="flex items-center justify-between gap-3 text-xs font-bold text-coffee-800 py-3 border-t border-cream-100 mt-auto">
@@ -327,7 +346,8 @@ function renderOrdersWorkflow() {
                 </button>` : '')}
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 }
 
 let pendingOrderAction = null;

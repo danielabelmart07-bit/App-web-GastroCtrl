@@ -360,26 +360,26 @@
 
             <!-- SECTION 2: GESTIÓN DE PEDIDOS -->
             <section id="section-orders" class="tab-content hidden space-y-6 animate-fade-in">
-                
+
                 <!-- Orders Filter & Search Bar -->
-                <div class="bg-white p-4 sm:p-6 rounded-3xl border border-cream-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div id="orderStatusFilters" class="order-status-filters flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
-                        <button onclick="filterOrders('todos')" class="order-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-coffee-600 text-white shadow-xs" data-status="todos">
+                <div class="bg-white p-4 pb-3 sm:p-6 sm:pb-6 rounded-3xl border border-cream-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div id="orderStatusFilters" class="order-status-filters flex items-center gap-2 overflow-x-auto w-full sm:w-auto pt-1 pb-4">
+                        <button onclick="filterOrders('todos')" class="order-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-coffee-600 text-white shadow-xs" data-status="todos">
                             Todos
                         </button>
-                        <button onclick="filterOrders('pendiente')" class="order-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="pendiente">
+                        <button onclick="filterOrders('pendiente')" class="order-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="pendiente">
                             Pendientes
                         </button>
-                        <button onclick="filterOrders('en_preparacion')" class="order-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="en_preparacion">
+                        <button onclick="filterOrders('en_preparacion')" class="order-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="en_preparacion">
                             En Preparación
                         </button>
-                        <button onclick="filterOrders('listo')" class="order-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="listo">
+                        <button onclick="filterOrders('listo')" class="order-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="listo">
                             Listos
                         </button>
-                        <button onclick="filterOrders('entregado')" class="order-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="entregado">
+                        <button onclick="filterOrders('entregado')" class="order-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="entregado">
                             Entregados
                         </button>
-                        <button onclick="filterOrders('archivados')" class="order-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="archivados" aria-pressed="false">
+                        <button onclick="filterOrders('archivados')" class="order-filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-cream-100 text-coffee-800 hover:bg-cream-200" data-status="archivados" aria-pressed="false">
                             <i class="fa-solid fa-box-archive mr-1"></i> Archivados
                         </button>
                     </div>
