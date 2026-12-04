@@ -142,3 +142,8 @@ EMAIL_HOST_USER = 'danielabelmart07@gmail.com'
 EMAIL_HOST_PASSWORD = 'mhaiuduxpdnbvmsu'
 DEFAULT_FROM_EMAIL = f"GastroCtrl Café & Pastelería <{EMAIL_HOST_USER}>"
 CONTACT_EMAIL = 'danielabelmart07@gmail.com'
+
+# Configuracion de API HTTP de BRevo para correos en produccion
+
+BREVO_API_KEY = os.getenv('BREVO_API_KEY')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL')

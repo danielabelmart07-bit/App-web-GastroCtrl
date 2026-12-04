@@ -16,13 +16,13 @@ from administrador.models import ConfiguracionSistema
 from .carrito import Carrito
 from .forms import PedidoForm, RegistroClienteForm, PerfilClienteForm
 from django.shortcuts import render, redirect
-from django.core.mail import EmailMessage, send_mail
 from django.template.loader import render_to_string
 from django.conf import settings
 from django.contrib import messages
 from django.core.paginator import Paginator
 from .models import MensajeContacto
 from .forms import ContactoForm
+from .utils import enviar_correo_brevo
 
 def checkout(request):
     carrito = Carrito(request)
@@ -466,36 +466,26 @@ def contacto(request):
         if form.is_valid():
             contacto_obj = form.save()
 
-            # 1. Correo HTML al administrador
-            template_html = render_to_string('cliente/email-template.html', {
+            # 1. Correo HTML de notificación al administrador
+            template_html_admin = render_to_string('cliente/email-template.html', {
                 'nombre': contacto_obj.nombre,
                 'email': contacto_obj.email,
                 'mensaje': contacto_obj.mensaje,
                 'fecha': contacto_obj.fecha_envio,
                 'asunto': 'Nueva consulta web - GastroCtrl Café & Pastelería',
             })
+            asunto_admin = f'Nuevo mensaje de contacto de {contacto_obj.nombre}'
+            enviar_correo_brevo(asunto_admin, template_html_admin, settings.DEFAULT_FROM_EMAIL)
 
-            email_admin = EmailMessage(
-                subject=f'Nuevo mensaje de contacto de {contacto_obj.nombre}',
-                body=template_html,
-                from_email=settings.EMAIL_HOST_USER,
-                to=['danielabelmart07@gmail.com'],
-            )
-            email_admin.content_subtype = 'html'
-            email_admin.send(fail_silently=True)
-
-            # 2. Respuesta automática al cliente
-            send_mail(
-                subject='Hemos recibido tu consulta - GastroCtrl Café & Pastelería',
-                message=(
-                    f'Hola {contacto_obj.nombre},\n\n'
-                    f'Gracias por comunicarte con nosotros. Hemos recibido tu mensaje y te responderemos a la brevedad.\n\n'
-                    f'Atentamente,\nEl equipo de GastroCtrl Café & Pastelería.'
-                ),
-                from_email=settings.EMAIL_HOST_USER,
-                recipient_list=[contacto_obj.email],
-                fail_silently=True,
-            )
+            # 2. Correo HTML de confirmación automática al usuario
+            template_html_usuario = f"""
+            <p>Hola <strong>{contacto_obj.nombre}</strong>,</p>
+            <p>Gracias por comunicarte con nosotros. Hemos recibido tu mensaje y te responderemos a la brevedad.</p>
+            <br>
+            <p>Atentamente,<br><strong>El equipo de GastroCtrl Café &amp; Pastelería</strong></p>
+            """
+            asunto_usuario = 'Hemos recibido tu consulta - GastroCtrl Café & Pastelería'
+            enviar_correo_brevo(asunto_usuario, template_html_usuario, contacto_obj.email)
 
             messages.success(request, '¡Tu mensaje ha sido enviado con éxito!')
             return redirect('cliente:gracias')
@@ -503,7 +493,6 @@ def contacto(request):
         form = ContactoForm()
 
     return render(request, 'cliente/contacto.html', {'form': form})
-
 
 def pagina_de_gracias(request):
     return render(request, 'cliente/gracias.html')
