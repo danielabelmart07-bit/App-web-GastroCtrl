@@ -18,10 +18,7 @@ from django.utils import timezone
 from administrador.utils import generar_datos_dashboard
 from django.contrib import messages
 from cliente.models import MensajeContacto
-from django.conf import settings
-from django.core.mail import send_mail 
-
-
+from cliente.utils import enviar_correo_brevo
 
 def registrar_accion(request, accion, detalles=""):
     """Guarda una acción operativa realizada por un administrador autenticado."""
@@ -848,24 +845,36 @@ def responder_mensaje(request, mensaje_id):
         return redirect(f'{base_url}?tab=messages')
 
     try:
-        send_mail(
-            subject='Respuesta a tu consulta - GastroCtrl Café & Pastelería',
-            message=(
-                f'Hola {mensaje_obj.nombre},\n\n'
-                f'{respuesta_texto}\n\n'
-                f'---\n'
-                f'Tu consulta original:\n"{mensaje_obj.mensaje}"\n\n'
-                f'Atentamente,\nEl equipo de GastroCtrl Café & Pastelería.'
-            ),
-            from_email=settings.EMAIL_HOST_USER,
-            recipient_list=[mensaje_obj.email],
-            fail_silently=False,
+        asunto = 'Respuesta a tu consulta - GastroCtrl Café & Pastelería'
+
+        contenido_html = f"""
+            <p>Hola {mensaje_obj.nombre},</p>
+            <p>{respuesta_texto}</p>
+            <hr>
+            <p>Tu consulta original:</p>
+            <p>{mensaje_obj.mensaje}</p>
+            <p>Atentamente,<br>
+            El equipo de GastroCtrl Café & Pastelería.</p>
+        """
+
+        enviado = enviar_correo_brevo(
+            asunto,
+            contenido_html,
+            mensaje_obj.email
         )
-        mensaje_obj.respondido = True
-        mensaje_obj.save(update_fields=['respondido'])
-        messages.success(request, f'Respuesta enviada correctamente a {mensaje_obj.nombre}.')
+
+        if enviado:
+            mensaje_obj.respondido = True
+            mensaje_obj.save(update_fields=['respondido'])
+            messages.success(
+                request,
+                f'Respuesta enviada correctamente a {mensaje_obj.nombre}.'
+            )
+        else:
+            messages.error(request, 'No se pudo enviar el correo mediante Brevo.')
+
     except Exception:
-        messages.error(request, 'No se pudo enviar el correo. Verificá tu conexión o la configuración SMTP.')
+        messages.error(request, 'Ocurrió un error al intentar enviar el correo.')
 
     base_url = request.META.get('HTTP_REFERER', '/administrador/').split('?')[0]
     return redirect(f'{base_url}?tab=messages')

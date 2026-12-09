@@ -18,7 +18,7 @@ if not SECRET_KEY:
     )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     'gastroctrl.pythonanywhere.com',
@@ -135,13 +135,6 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_SAVE_EVERY_REQUEST = True
 
 # Configuracion del servidor SMTP (gmail)
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'danielabelmart07@gmail.com'
-EMAIL_HOST_PASSWORD = 'mhaiuduxpdnbvmsu'
-DEFAULT_FROM_EMAIL = f"GastroCtrl Café & Pastelería <{EMAIL_HOST_USER}>"
 CONTACT_EMAIL = 'danielabelmart07@gmail.com'
 
 # Configuracion de API HTTP de BRevo para correos en produccion
